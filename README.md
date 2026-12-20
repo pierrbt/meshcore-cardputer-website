@@ -2,6 +2,8 @@
 
 A static, single-page Astro website for installing [MeshCore on the Cardputer ADV](https://github.com/arthubhub/meshcore-cardputer). The browser installer is bundled locally and loaded when the flash dialog opens.
 
+[Open the MeshCore Cardputer ADV web flasher](https://pierrbt.github.io/meshcore-cardputer-website/).
+
 ## Local development
 
 Use Node.js 24 LTS (or 26).

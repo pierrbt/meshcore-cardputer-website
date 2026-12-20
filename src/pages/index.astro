@@ -9,18 +9,26 @@ const guide = `${repo}/blob/main/app/FLASH.md`;
 const tileGuide = `${repo}#offline-maps`;
 const imageSource = `${repo}/blob/main/docs/images`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = Astro.site!.href;
+const title = 'MeshCore Cardputer ADV Firmware | Web Flasher & Guide';
+const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV over USB. Choose Dual or Standalone Map and get started with LoRa messaging, GPS, and offline maps.';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Install MeshCore on your Cardputer ADV and get started with LoRa messaging, GPS, and offline maps." />
+    <meta name="description" content={description} />
     <meta name="google-site-verification" content="_ThU3zblrocosYA4x5mFNSmhXz0pd07GF2duWnsniJk" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta name="theme-color" content="#141619" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <title>Cardputer ADV Flasher</title>
+    <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
@@ -37,7 +45,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">MeshCore for Cardputer ADV</h1>
-          <p class="intro">Install MeshCore on a Cardputer ADV with the Cap LoRa-1262. The firmware supports keyboard messaging, GPS and offline maps. The Dual edition also works with the MeshCore phone app over Bluetooth.</p>
+          <p class="intro">Install MeshCore firmware on your M5Stack Cardputer ADV over USB, straight from your browser. The firmware supports LoRa messaging from the built-in keyboard, GPS, and offline maps. The Dual edition also works with the MeshCore phone app over Bluetooth.</p>
           <Flash />
         </div>
         <figure class="device-photo">
@@ -51,16 +59,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </section>
 
       <section class="section" id="getting-started" aria-labelledby="start-title">
-        <h2 id="start-title">Quick start</h2>
-        <p class="section-copy">You’ll need a Cardputer ADV, a Cap LoRa-1262, and a USB-C data cable.</p>
+        <h2 id="start-title">How to install MeshCore on Cardputer ADV</h2>
+        <p class="section-copy">You’ll need an M5Stack Cardputer ADV, a Cap LoRa-1262, and a USB-C data cable. This firmware does not support the original Cardputer.</p>
         <ol class="steps">
           <li>
             <h3>Connect the hardware</h3>
             <p>Attach the LoRa antenna before powering on. Plug the Cardputer into your computer and open this page in Chrome or Edge.</p>
           </li>
           <li>
-            <h3>Flash MeshCore</h3>
-            <p>Choose <strong>Dual</strong> for both keyboard and phone modes. Select the Cardputer’s USB port and follow the installer. Keep it plugged in until the write finishes.</p>
+            <h3>Choose and flash the firmware</h3>
+            <p>Both editions support keyboard messaging and offline maps. Choose <strong>Dual</strong> if you also want Bluetooth phone mode, or <strong>Standalone Map</strong> for keyboard-only use. Select the Cardputer’s USB port and keep the cable plugged in until the write finishes.</p>
           </li>
           <li>
             <h3>Join your local mesh</h3>
@@ -132,7 +140,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <p>Try a USB-C cable that carries data, and close other apps using the serial port. If the device still doesn’t show up, power it off, hold the side <strong>G0</strong> button while plugging in USB, then release it.</p>
         </details>
         <details>
-          <summary>Install manually</summary>
+          <summary>Download and install the firmware manually</summary>
           <p>Download the edition you want from the <a href={`${repo}/releases/tag/${release.tag}`}>firmware release</a>. It’s a complete image for the <strong>ESP32-S3</strong>; write it at offset <code>0x0</code>. See the <a href={guide}>upstream flash guide</a> for command-line and recovery instructions.</p>
         </details>
         <details>
