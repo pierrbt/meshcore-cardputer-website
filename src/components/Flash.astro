@@ -1,6 +1,5 @@
 ---
 import release from '../../firmware.json';
-import Icon from './Icon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const files = `${base}/firmware/${release.tag}`;
@@ -8,18 +7,16 @@ const releaseUrl = `https://github.com/arthubhub/meshcore-cardputer/releases/tag
 ---
 <div class="flash-actions">
   <button class="button primary" id="open-flash" type="button" aria-haspopup="dialog" hidden>
-    <Icon name="usb" /> Flash firmware
+    Flash firmware
   </button>
   <noscript><a class="button primary" href={releaseUrl}>Download firmware</a></noscript>
-  <a class="button secondary" href="#getting-started">Quick start <Icon name="arrow" size={17} /></a>
 </div>
-<p class="release-label"><span></span> <a href={releaseUrl}>{release.tag}</a></p>
+<p class="release-label">Firmware release: <a href={releaseUrl}>{release.tag}</a></p>
 
 <dialog id="flash-dialog" aria-labelledby="flash-title">
   <form method="dialog" class="modal-close">
-    <button type="submit" class="icon-button" aria-label="Close flash options"><Icon name="close" /></button>
+    <button type="submit" class="close-button" aria-label="Close flash options">×</button>
   </form>
-  <p class="eyebrow"><Icon name="usb" size={16} /> Browser installer</p>
   <h2 id="flash-title">Choose your firmware</h2>
   <p class="dialog-copy">For Cardputer ADV with Cap LoRa-1262. Back up your settings to microSD before replacing existing firmware.</p>
   <fieldset>
@@ -29,7 +26,7 @@ const releaseUrl = `https://github.com/arthubhub/meshcore-cardputer/releases/tag
         <input type="radio" name="edition" checked={index === 0} value={`${files}/${id}.json`} data-file={`${files}/${asset}`} />
         <span>
           <strong>{name}</strong>
-          {index === 0 && <span class="recommended">Recommended</span>}
+          {index === 0 && <span class="recommended"> (recommended)</span>}
           <small>{description}</small>
         </span>
       </label>
@@ -38,9 +35,9 @@ const releaseUrl = `https://github.com/arthubhub/meshcore-cardputer/releases/tag
   <p class="installer-status" id="installer-status" role="status"></p>
   <div class="dialog-actions">
     <esp-web-install-button id="install-tool" manifest={`${files}/dual.json`} hidden>
-      <button slot="activate" type="button" class="button primary"><Icon name="usb" /> Connect USB</button>
+      <button slot="activate" type="button" class="button primary">Connect USB</button>
     </esp-web-install-button>
-    <a class="text-link" id="download-image" href={`${files}/${release.images[0].asset}`} download>Download .bin <Icon name="external" size={16} /></a>
+    <a id="download-image" href={`${files}/${release.images[0].asset}`} download>Download .bin</a>
   </div>
 </dialog>
 
