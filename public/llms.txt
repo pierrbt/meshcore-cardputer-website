@@ -1,0 +1,21 @@
+# Cardputer ADV Flasher
+
+> Free browser-based installer and quick-start guide for MeshCore firmware on the M5Stack Cardputer ADV with Cap LoRa-1262.
+
+The site offers two editions of a pinned upstream firmware release. Dual supports keyboard messaging, offline maps, and Bluetooth phone mode. Standalone Map supports keyboard messaging and offline maps without phone mode. The builds do not support the original Cardputer.
+
+## Website
+
+- [Web flasher and quick start](https://pierrbt.github.io/meshcore-cardputer-website/): supported hardware, version offered by the site, and USB installation instructions.
+- [FAQ and troubleshooting](https://pierrbt.github.io/meshcore-cardputer-website/#faq): edition selection, backup and restore, USB port detection, and manual installation.
+
+## Upstream firmware
+
+- [MeshCore for Cardputer ADV](https://github.com/arthubhub/meshcore-cardputer): source code, hardware requirements, and project documentation.
+- [Firmware releases](https://github.com/arthubhub/meshcore-cardputer/releases): release notes and downloadable firmware images.
+- [Flash guide](https://github.com/arthubhub/meshcore-cardputer/blob/main/app/FLASH.md): detailed installation and recovery instructions in French.
+- [Offline maps](https://github.com/arthubhub/meshcore-cardputer#offline-maps): map packs and microSD setup.
+
+## Hardware
+
+- [M5Stack Cap LoRa-1262 documentation](https://docs.m5stack.com/en/cap/Cap_LoRa-1262): official module specifications, antenna instructions, and hardware references.

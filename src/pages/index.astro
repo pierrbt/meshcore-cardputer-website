@@ -6,12 +6,35 @@ import '../styles/site.css';
 
 const repo = 'https://github.com/arthubhub/meshcore-cardputer';
 const guide = `${repo}/blob/main/app/FLASH.md`;
+const releaseUrl = `${repo}/releases/tag/${release.tag}`;
+const loraCap = 'https://docs.m5stack.com/en/cap/Cap_LoRa-1262';
 const tileGuide = `${repo}#offline-maps`;
 const imageSource = `${repo}/blob/main/docs/images`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = Astro.site!.href;
 const title = 'MeshCore Cardputer ADV Firmware | Web Flasher & Guide';
 const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV over USB. Choose Dual or Standalone Map and get started with LoRa messaging, GPS, and offline maps.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en',
+  about: {
+    '@type': 'SoftwareApplication',
+    name: 'MeshCore for Cardputer ADV',
+    url: repo,
+  },
+  mainEntity: {
+    '@type': 'WebApplication',
+    name: 'Cardputer ADV Flasher',
+    url: canonical,
+    applicationCategory: 'UtilitiesApplication',
+    browserRequirements: 'Desktop Chrome or Edge recommended for USB flashing.',
+    offers: { '@type': 'Offer', price: 0 },
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -29,6 +52,7 @@ const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV ove
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title}</title>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <header class="site-header">
@@ -36,6 +60,7 @@ const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV ove
         <a class="brand" href={`${base}/`}>Cardputer ADV Flasher</a>
         <nav aria-label="Main navigation">
           <a href="#getting-started">Quick start</a>
+          <a href="#faq">FAQ</a>
           <a href={repo}>GitHub</a>
         </nav>
       </div>
@@ -60,7 +85,7 @@ const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV ove
 
       <section class="section" id="getting-started" aria-labelledby="start-title">
         <h2 id="start-title">How to install MeshCore on Cardputer ADV</h2>
-        <p class="section-copy">You’ll need an M5Stack Cardputer ADV, a Cap LoRa-1262, and a USB-C data cable. This firmware does not support the original Cardputer.</p>
+        <p class="section-copy">You’ll need an M5Stack Cardputer ADV, a <a href={loraCap}>Cap LoRa-1262</a>, and a USB-C data cable. This firmware does not support the original Cardputer.</p>
         <ol class="steps">
           <li>
             <h3>Connect the hardware</h3>
@@ -133,20 +158,29 @@ const description = 'Flash MeshCore firmware onto your M5Stack Cardputer ADV ove
         </div>
       </section>
 
-      <section class="section help" aria-labelledby="help-title">
-        <h2 id="help-title">Troubleshooting</h2>
+      <section class="section help" id="faq" aria-labelledby="help-title">
+        <h2 id="help-title">FAQ and troubleshooting</h2>
         <details>
-          <summary>No USB port appears</summary>
-          <p>Try a USB-C cable that carries data, and close other apps using the serial port. If the device still doesn’t show up, power it off, hold the side <strong>G0</strong> button while plugging in USB, then release it.</p>
+          <summary>Will this firmware work on the original Cardputer?</summary>
+          <p>No. These builds are for the <strong>M5Stack Cardputer ADV with a Cap LoRa-1262</strong>. See the <a href={`${repo}#readme`}>upstream hardware requirements</a>.</p>
         </details>
         <details>
-          <summary>Download and install the firmware manually</summary>
-          <p>Download the edition you want from the <a href={`${repo}/releases/tag/${release.tag}`}>firmware release</a>. It’s a complete image for the <strong>ESP32-S3</strong>; write it at offset <code>0x0</code>. See the <a href={guide}>upstream flash guide</a> for command-line and recovery instructions.</p>
+          <summary>What’s the difference between Dual and Standalone Map?</summary>
+          <p>Both editions support messaging from the built-in keyboard and offline maps. <strong>Dual</strong> also lets you switch to Bluetooth phone mode for the MeshCore mobile app. See the <a href={releaseUrl}>release notes and firmware files</a>.</p>
         </details>
         <details>
-          <summary>Keep your settings and identity</summary>
-          <p>Before switching firmware, use <strong>Settings → Backup to SD</strong>. After flashing, use <strong>Restore from SD</strong>. Keep the backup private: it contains your MeshCore private key.</p>
+          <summary>Will flashing erase my settings or MeshCore identity?</summary>
+          <p>Erasing the device during installation can wipe your settings and radio identity. Before flashing, use <strong>Settings → Backup to SD</strong>. After flashing, use <strong>Restore from SD</strong>. Keep the backup private: it contains your MeshCore private key. See the <a href={`${guide}#5-garder-sa-configuration`}>backup and restore instructions</a>.</p>
         </details>
+        <details>
+          <summary>Why doesn’t the Cardputer’s USB port appear?</summary>
+          <p>Use desktop Chrome or Edge and a USB-C cable that carries data. Close other apps using the serial port. If the device still doesn’t show up, power it off, hold the side <strong>G0</strong> button while plugging in USB, then release it. See the <a href={guide}>upstream flash guide</a> for more options.</p>
+        </details>
+        <details>
+          <summary>Can I download and install the firmware manually?</summary>
+          <p>Yes. Download the <code>.bin</code> for your edition from the <a href={releaseUrl}>firmware release</a>. It’s a complete image for the <strong>ESP32-S3</strong>; write it at offset <code>0x0</code>. The <a href={guide}>flash guide</a> covers command-line installation and recovery.</p>
+        </details>
+        <p class="section-copy">Still stuck? Check the <a href={`${repo}/issues`}>firmware issue tracker</a>.</p>
       </section>
     </main>
 
