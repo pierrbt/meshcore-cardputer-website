@@ -1,0 +1,74 @@
+---
+const keys = [
+  ['ESC', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'DEL'],
+  ['TAB', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
+  ['FN', 'Aa', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", '↵'],
+  ['CTRL', 'OPT', 'ALT', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', '⎵'],
+];
+---
+<svg class="device" viewBox="0 0 488 335" role="img" aria-labelledby="device-title">
+  <title id="device-title">Illustration of the Cardputer ADV with a LoRa cap and the MeshCore home screen</title>
+  <defs>
+    <linearGradient id="chassis" x2="0" x1="0" y2="1">
+      <stop stop-color="#b6c1ca" />
+      <stop offset="1" stop-color="#778695" />
+    </linearGradient>
+    <linearGradient id="cap" x2="0" x1="0" y2="1">
+      <stop stop-color="#34445a" />
+      <stop offset="1" stop-color="#151e2f" />
+    </linearGradient>
+    <linearGradient id="screen" x2="0" x1="0" y2="1">
+      <stop stop-color="#112944" />
+      <stop offset="1" stop-color="#091521" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#30455b" stroke-dasharray="3 5">
+    <path d="M22 127h38m-19-19v38M427 269h38m-19-19v38M81 310h323" />
+  </g>
+  <path d="M370 49V16q0-5 5-5h11q5 0 5 5v33" fill="#24354c" stroke="#53677e" />
+  <path d="M373 18h15m-15 5h15m-15 5h15" stroke="#111a28" />
+  <rect x="69" y="46" width="350" height="48" rx="8" fill="url(#cap)" stroke="#53677e" />
+  <rect x="150" y="55" width="94" height="16" rx="3" fill="#253b5c" />
+  <rect x="244" y="55" width="94" height="16" rx="3" fill="#21446a" />
+  <g font-family="monospace" font-size="9" font-weight="700" fill="#a9cffb" text-anchor="middle">
+    <text x="197" y="66.5">GNSS</text><text x="291" y="66.5">LoRa</text>
+  </g>
+  <rect x="54" y="80" width="380" height="216" rx="15" fill="#08101c" opacity=".8" />
+  <rect x="54" y="74" width="380" height="215" rx="14" fill="url(#chassis)" stroke="#d0dbe4" />
+  <path d="M55 164h378" stroke="#5c6e7e" />
+  <rect x="63" y="85" width="91" height="69" rx="6" fill="#a2afbb" stroke="#8292a2" />
+  <g fill="#20354b" font-family="monospace" font-weight="700">
+    <text x="74" y="108" font-size="10">CARDPUTER</text>
+    <text x="73" y="135" font-size="26" letter-spacing="2">ADV</text>
+  </g>
+  <rect x="161" y="83" width="159" height="76" rx="5" fill="#070e19" stroke="#c1ccd5" />
+  <rect x="165" y="87" width="151" height="68" rx="2" fill="url(#screen)" />
+  <path d="M165 99h151m-151 44h151" stroke="#314e6b" />
+  <g font-family="monospace" font-size="7.5">
+    <text x="170" y="95" fill="#6dccff">15:00 Home</text>
+    <text x="311" y="95" fill="#9fdcb4" text-anchor="end">GPS9 82%</text>
+    <text x="170" y="110" fill="#65c8ff">Messages</text>
+    <text x="170" y="120" fill="#d0dfed">Public: Meet at the trailhead?</text>
+    <text x="170" y="131" fill="#99afc9">Alex: On my way.</text>
+    <text x="170" y="151" fill="#99afc9">,/ slide   Enter open</text>
+  </g>
+  <rect x="329" y="86" width="91" height="67" rx="5" fill="#23374a" stroke="#152336" />
+  <path d="M337 96h26v13h19m-45 33h16v-10h16m22-27h20v36h-21m-4-16h18m-67-11h13v6h12" fill="none" stroke="#6196be" />
+  <rect x="371" y="113" width="22" height="21" rx="2" fill="#0c1726" stroke="#78abcf" />
+  <text x="382" y="126" text-anchor="middle" fill="#9cc5eb" font-family="monospace" font-size="7">S3</text>
+  {keys.map((row, rowIndex) => row.map((key, index) => {
+    const x = 68 + index * 25.3;
+    const y = 172 + rowIndex * 27;
+    const accent = (rowIndex === 0 || rowIndex === 2) && (index === 0 || index === 13);
+    return (
+      <g>
+        <rect x={x} y={y + 8} width="22" height="13" rx="4" fill={accent ? '#20416a' : '#182333'} stroke="#6b7b8b" />
+        <text x={x + 11} y={y + 6} text-anchor="middle" font-family="monospace" font-size="6.8" font-weight="700" fill="#142237">{key}</text>
+      </g>
+    );
+  }))}
+  <g fill="#7694b0" font-family="monospace" font-size="10" letter-spacing="2">
+    <text x="54" y="326">FIG 01 / CARDPUTER ADV</text>
+    <text x="434" y="326" text-anchor="end">LORA-1262</text>
+  </g>
+</svg>

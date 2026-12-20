@@ -1,0 +1,83 @@
+---
+import release from '../../firmware.json';
+import Icon from './Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const files = `${base}/firmware/${release.tag}`;
+const releaseUrl = `https://github.com/arthubhub/meshcore-cardputer/releases/tag/${release.tag}`;
+---
+<div class="flash-actions">
+  <button class="button primary" id="open-flash" type="button" aria-haspopup="dialog" hidden>
+    <Icon name="usb" /> Flash firmware
+  </button>
+  <noscript><a class="button primary" href={releaseUrl}>Download firmware</a></noscript>
+  <a class="button secondary" href="#getting-started">Quick start <Icon name="arrow" size={17} /></a>
+</div>
+<p class="release-label"><span></span> <a href={releaseUrl}>{release.tag}</a></p>
+
+<dialog id="flash-dialog" aria-labelledby="flash-title">
+  <form method="dialog" class="modal-close">
+    <button type="submit" class="icon-button" aria-label="Close flash options"><Icon name="close" /></button>
+  </form>
+  <p class="eyebrow"><Icon name="usb" size={16} /> Browser installer</p>
+  <h2 id="flash-title">Choose your firmware</h2>
+  <p class="dialog-copy">For Cardputer ADV with Cap LoRa-1262. Back up your settings to microSD before replacing existing firmware.</p>
+  <fieldset>
+    <legend class="sr-only">Firmware edition</legend>
+    {release.images.map(({ id, name, description, asset }, index) => (
+      <label class="edition">
+        <input type="radio" name="edition" checked={index === 0} value={`${files}/${id}.json`} data-file={`${files}/${asset}`} />
+        <span>
+          <strong>{name}</strong>
+          {index === 0 && <span class="recommended">Recommended</span>}
+          <small>{description}</small>
+        </span>
+      </label>
+    ))}
+  </fieldset>
+  <p class="installer-status" id="installer-status" role="status"></p>
+  <div class="dialog-actions">
+    <esp-web-install-button id="install-tool" manifest={`${files}/dual.json`} hidden>
+      <button slot="activate" type="button" class="button primary"><Icon name="usb" /> Connect USB</button>
+    </esp-web-install-button>
+    <a class="text-link" id="download-image" href={`${files}/${release.images[0].asset}`} download>Download .bin <Icon name="external" size={16} /></a>
+  </div>
+</dialog>
+
+<script>
+  const openButton = document.querySelector<HTMLButtonElement>('#open-flash')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#flash-dialog')!;
+  const installer = document.querySelector<HTMLElement>('#install-tool')!;
+  const status = document.querySelector<HTMLElement>('#installer-status')!;
+  const download = document.querySelector<HTMLAnchorElement>('#download-image')!;
+
+  dialog.addEventListener('change', () => {
+    const edition = dialog.querySelector<HTMLInputElement>('input[name="edition"]:checked')!;
+    installer.setAttribute('manifest', edition.value);
+    download.href = edition.dataset.file!;
+  });
+
+  // The installer launches its own dialog after requesting the serial port.
+  installer.addEventListener('click', () => dialog.close());
+
+  openButton.addEventListener('click', async () => {
+    dialog.showModal();
+    if (customElements.get('esp-web-install-button')) return;
+
+    if (!window.isSecureContext || !('serial' in navigator || 'usb' in navigator)) {
+      status.textContent = 'Browser flashing needs HTTPS and a supported browser. Use desktop Chrome or Edge, or download the image.';
+      return;
+    }
+
+    status.textContent = 'Loading browser installer…';
+    try {
+      await import('esp-web-tools');
+      installer.hidden = false;
+      status.textContent = '';
+    } catch {
+      status.textContent = 'The installer could not load. Download the image or reopen this dialog to try again.';
+    }
+  });
+
+  openButton.hidden = false;
+</script>
