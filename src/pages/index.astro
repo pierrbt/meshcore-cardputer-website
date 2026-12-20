@@ -1,5 +1,6 @@
 ---
 import Flash from '../components/Flash.astro';
+import ScreenCarousel from '../components/ScreenCarousel.astro';
 import release from '../../firmware.json';
 import '../styles/site.css';
 
@@ -93,6 +94,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <figcaption>MeshCore map screen, captured in the <a href={`${imageSource}/readme_en_g5_route_contrast.png`}>upstream firmware simulator</a>.</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="interface-title">
+        <h2 id="interface-title">MeshCore interface</h2>
+        <div class="usage-grid interface-grid">
+          <ScreenCarousel />
+          <div>
+            <h3>Contact compass</h3>
+            <figure class="screen-preview">
+              <img src={`${base}/images/readme_en_g4_compass_amber.png`} width="720" height="405" loading="lazy"
+                alt="MeshCore compass showing a bearing of 74 degrees and a distance of 12.2 km to Bob" />
+              <figcaption>See the bearing and distance to a contact who has shared a position.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="screenshot-credit">Screenshots from the <a href={`${repo}/tree/main/app/sim`}>upstream firmware simulator</a>, including its <a href={`${repo}/blob/main/app/sim/scenarios/contacts_full.txt`}>Contacts scenario</a>.</p>
+        <div class="theme-preview">
+          <h3>Display themes</h3>
+          <figure>
+            <img src={`${base}/images/themes-760.webp`}
+              srcset={`${base}/images/themes-760.webp 760w, ${base}/images/themes-1480.webp 1480w`}
+              sizes="(max-width: 650px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 40px), 940px"
+              width="1480" height="443" loading="lazy"
+              alt="MeshCore Home screen in seven themes: Light, High contrast, Amber, Dark, Night, Forest and Ocean" />
+            <figcaption>Light, High contrast, Amber, Dark, Night, Forest and Ocean. Forest and Ocean load from microSD. <a href={`${imageSource}/themes_en.png`}>Full-size theme image</a></figcaption>
+          </figure>
         </div>
       </section>
 

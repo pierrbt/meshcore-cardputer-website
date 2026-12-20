@@ -1,0 +1,127 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const screens = [
+  { title: 'Channel chat', file: 'readme_en_g2_chat_light.png', alt: 'Public channel conversation with replies and a shared meeting point' },
+  { title: 'Contacts', file: 'contacts-simulator.png', alt: 'Contacts list showing favourites, hop counts and when each contact was last heard' },
+  { title: 'Home', file: 'readme_en_g1_home_dark.png', alt: 'Home screen with recent messages and nearby nodes' },
+  { title: 'Settings', file: 'readme_en_g7_settings_forest.png', alt: 'Settings screen with radio region, time zone and theme options' },
+];
+---
+
+<div id="screen-carousel" role="group" aria-labelledby="screens-title">
+  <h3 id="screens-title">Firmware screens</h3>
+  <figure>
+    <div class="screen-window">
+      {screens.map(({ title, file, alt }, index) => (
+        <img src={`${base}/images/${file}`} width="720" height="405" loading="lazy"
+          alt={alt} data-title={title} aria-hidden={index !== 0 ? 'true' : 'false'} />
+      ))}
+    </div>
+    <figcaption class="screen-caption">
+      <span class="screen-status" aria-live="off">{screens[0].title} · 1 of {screens.length}</span>
+      <div class="screen-controls" hidden>
+        <button type="button" class="screen-toggle" aria-label="Pause slideshow">Pause</button>
+        <button type="button" class="screen-prev" aria-label="Previous screen">‹</button>
+        <button type="button" class="screen-next" aria-label="Next screen">›</button>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('#screen-carousel')!;
+  const viewport = carousel.querySelector<HTMLElement>('.screen-window')!;
+  const slides = [...viewport.querySelectorAll('img')];
+  const status = carousel.querySelector<HTMLElement>('.screen-status')!;
+  const controls = carousel.querySelector<HTMLElement>('.screen-controls')!;
+  const toggle = carousel.querySelector<HTMLButtonElement>('.screen-toggle')!;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let current = 0;
+  let playing = !motion.matches;
+  let inView = false;
+  let hovered = false;
+  let timer: number | undefined;
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (playing && inView && !hovered && !document.hidden) {
+      timer = window.setTimeout(() => {
+        advance(1);
+        schedule();
+      }, 5000);
+    }
+  }
+
+  function advance(direction: number) {
+    const previous = slides[current];
+    current = (current + direction + slides.length) % slides.length;
+    const next = slides[current];
+    viewport.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    previous.setAttribute('aria-hidden', 'true');
+    next.setAttribute('aria-hidden', 'false');
+    status.textContent = `${next.dataset.title} · ${current + 1} of ${slides.length}`;
+
+    if (!motion.matches) {
+      const timing = { duration: 280, easing: 'ease-out' };
+      previous.animate([
+        { transform: 'translateX(0)', visibility: 'visible' },
+        { transform: `translateX(${-direction * 100}%)`, visibility: 'visible' },
+      ], timing);
+      next.animate([
+        { transform: `translateX(${direction * 100}%)` },
+        { transform: 'translateX(0)' },
+      ], timing);
+    }
+  }
+
+  function setPlaying(value: boolean) {
+    playing = value;
+    toggle.textContent = playing ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    status.setAttribute('aria-live', playing ? 'off' : 'polite');
+    schedule();
+  }
+
+  carousel.querySelector('.screen-prev')!.addEventListener('click', () => {
+    setPlaying(false);
+    advance(-1);
+  });
+  carousel.querySelector('.screen-next')!.addEventListener('click', () => {
+    setPlaying(false);
+    advance(1);
+  });
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  viewport.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+  viewport.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', (event) => {
+    if (event.matches) setPlaying(false);
+  });
+
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }, { threshold: 0.1 }).observe(viewport);
+  setPlaying(playing);
+  controls.hidden = false;
+</script>
+
+<style>
+  figure { margin-top: 8px; }
+  .screen-window { display: grid; overflow: hidden; background: #000; }
+  .screen-window img { grid-area: 1 / 1; width: 100%; }
+  .screen-window img[aria-hidden="true"] { visibility: hidden; }
+  .screen-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; }
+  .screen-controls { display: flex; gap: 5px; }
+  .screen-controls button {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .screen-controls button:hover { border-color: var(--blue); }
+</style>
