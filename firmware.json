@@ -1,0 +1,19 @@
+{
+  "tag": "meshcore-cardputer-v1.1.0",
+  "images": [
+    {
+      "id": "dual",
+      "name": "Dual",
+      "description": "Keyboard messaging, offline maps, and Bluetooth phone mode.",
+      "asset": "cardputer_adv_dual-meshcore-cardputer-v1.1.0.bin",
+      "sha256": "6bbe765fea0683187e55a0ad6d8e4bf0f79437127324dfe575d43477e1ec759a"
+    },
+    {
+      "id": "standalone-map",
+      "name": "Standalone Map",
+      "description": "Keyboard messaging and offline maps, without phone mode.",
+      "asset": "cardputer_adv_standalone_map-meshcore-cardputer-v1.1.0.bin",
+      "sha256": "a770ef67e7833c2d9d377ba96d09919c31a367332e3f46af2041ce3f60416920"
+    }
+  ]
+}

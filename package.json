@@ -1,0 +1,19 @@
+{
+  "name": "cardputer-adv-flasher",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.0.0 || ^26.0.0" },
+  "scripts": {
+    "firmware": "node scripts/firmware.mjs",
+    "dev": "npm run firmware && astro dev",
+    "build": "npm run firmware && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "esp-web-tools": "10.5.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}
